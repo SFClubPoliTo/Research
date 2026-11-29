@@ -78,7 +78,16 @@ def run_pipeline(config_path: str = "config/config.yaml", is_final_run: bool = F
     "mean_tv_weight": float(np.mean(ev_out["tv_weight"])),
     "negative_equity_count": int(bridge_out["negative_equity_count"]),
     "revenues_matrix": revs,
-    "prices_array": prices
+    "prices_array": prices,
+    "plot_data": {
+        "valuation_date": str(cfg["meta"]["valuation_date"]),
+        "reference_price": float(rates_cfg["price_share"]),
+        "expected_revenues": r0 * np.cumprod(1.0 + g_path),
+        "pv_explicit_mean": float(np.mean(ev_out["pv_explicit"])),
+        "pv_tv_mean": float(np.mean(ev_out["pv_tv"])),
+        "equity_mean": float(np.mean(bridge_out["equity_value"])),
+        "bridge_items": dict(cfg["bridge"]["items"]),
+    }
 
   }
 
@@ -90,6 +99,7 @@ def run_pipeline(config_path: str = "config/config.yaml", is_final_run: bool = F
 if __name__ == "__main__":
     scenarios = ["bear", "base", "growth"]
     results_by_scenario = {}
+    plot_results = {}
 
     for sigma in [0.038, None, 0.093]: 
       print("=" * 50)
@@ -103,6 +113,7 @@ if __name__ == "__main__":
         print("=" * 50)
         res = run_pipeline(config_path = "config/config.yaml", override_sigma=sigma, scenario = sc, is_final_run = False)
         results_by_scenario[sc] = res
+        plot_results.setdefault(sigma, {})[sc] = res
         print(f"SCENARIO: {sc.upper()} | Stato: {res['status']} | Seed: {res['seed']}")
         print(f"Prezzo Medio:     ${res['price_mean']:.2f}")
         print(f"Prezzo Mediano:   ${res['price_median']:.2f}")
@@ -110,3 +121,6 @@ if __name__ == "__main__":
         print(f"EV Medio:         ${res['ev_mean']:.2f}B (SE MC: ${res['ev_std_err']:.4f}B)")
         print(f"Peso medio TV:    {res['mean_tv_weight']*100:.1f}%")
       print("=" * 50)
+
+    from src.plots import show_pipeline_plots
+    show_pipeline_plots(plot_results)
