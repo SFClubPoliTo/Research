@@ -91,15 +91,22 @@ if __name__ == "__main__":
     scenarios = ["bear", "base", "growth"]
     results_by_scenario = {}
 
-    for sc in scenarios:
-        res = run_pipeline(config_path = "config/config.yaml", scenario = sc, is_final_run = False)
+    for sigma in [0.038, None, 0.093]: 
+      print("=" * 50)
+      if sigma == None:
+        print("Sigma calcolata dalla serie dei ricavi dal 2015 al 2025: 5.29%")
+      elif sigma == 0.038:
+        print("Sigma calcolata escludendo gli anni dell'inflazione 2021 e 2022: 3.8%")
+      else: 
+        print("Sigma calcolata considerando l'estremo superiore dell'intervallo di confidenza al 95%: 9.3%")
+      for sc in scenarios:
+        print("=" * 50)
+        res = run_pipeline(config_path = "config/config.yaml", override_sigma=sigma, scenario = sc, is_final_run = False)
         results_by_scenario[sc] = res
-
-        print("=" * 50)
         print(f"SCENARIO: {sc.upper()} | Stato: {res['status']} | Seed: {res['seed']}")
-        print("=" * 50)
         print(f"Prezzo Medio:     ${res['price_mean']:.2f}")
         print(f"Prezzo Mediano:   ${res['price_median']:.2f}")
         print(f"Intervallo P5-95: [${res['price_p5']:.2f} - ${res['price_p95']:.2f}]")
         print(f"EV Medio:         ${res['ev_mean']:.2f}B (SE MC: ${res['ev_std_err']:.4f}B)")
         print(f"Peso medio TV:    {res['mean_tv_weight']*100:.1f}%")
+      print("=" * 50)
