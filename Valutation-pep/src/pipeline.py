@@ -32,10 +32,12 @@ def run_pipeline(config_path: str = "config/config.yaml", is_final_run: bool = F
   r0 = float(cfg["revenues"]["r0"])
   g_path = np.asarray(cfg["revenues"]["g_path"], dtype=float)
   selected_scenario = scenario_info["scenario"]
+  
   fcff_cfg = dict(cfg["fcff_parameters"])          #check for scenario variable 
   fcff_cfg["s_inf"] = float(cfg["fcff_parameters"]["s_inf"][scenario])
   fcff_cfg["m_growth"] = list(cfg["fcff_parameters"]["m_growth"][scenario])
   fcff_cfg["m_inf"] = float(cfg["fcff_parameters"]["m_inf"][scenario])
+  
   rates_cfg = dict(cfg["rates_and_terminal"])
   rates_cfg["margin_terminal"] = fcff_cfg["m_inf"]
   if not np.isclose(fcff_cfg["w_inf"], rates_cfg["wacc_maturity"], rtol=0, atol=1e-12):
@@ -53,7 +55,7 @@ def run_pipeline(config_path: str = "config/config.yaml", is_final_run: bool = F
   # chain execution G1->G2->G3, the name are provvisory: we will implement the right functions once we have them
   revs = simulate_revenues(r0 = r0, g_path = g_path, sigma = sigma, n_paths = n_paths, seed = seed)
   fcff_out = fcff(ricavi = revs, ricavo_base = r0, params = build_params(fcff_cfg))
-  ev_out = compute_enterprise_value(revenues = revs, fcff = fcff_out[2], params = rates_cfg)
+  ev_out = compute_enterprise_value(revenues = revs, fcff = fcff_out[2], params = rates_cfg, nopat_h1 = fcff_out[0][:, -1] * (1 + fcff_cfg["g_inf"]), w_inf = fcff_cfg["w_inf"], s_inf = fcff_cfg["s_inf"])
   bridge_out = compute_equity_and_price(ev = ev_out["ev"], bridge_params = cfg["bridge"], is_final_run = is_final_run)
 
   prices = bridge_out["share_price"]
@@ -122,5 +124,25 @@ if __name__ == "__main__":
         print(f"Peso medio TV:    {res['mean_tv_weight']*100:.1f}%")
       print("=" * 50)
 
+    #sensitivity spread 
+    config_path = "config/config.yaml"
+    base_dir = Path(__file__).resolve().parent.parent
+    with open(base_dir / config_path, "r") as f:
+        cfg = yaml.safe_load(f)
+
+    s_sens = float(cfg["fcff_parameters"]["s_sensitivity"])
+    res_sens = run_pipeline(
+        config_path = "config/config.yaml",
+        scenario = "base",
+        is_final_run = False,
+        override_s_inf = s_sens
+    )
+    print("=" * 60)
+    print(f"SENSITIVITY (BASE + s_inf={s_sens:.2%}) | Seed: {res_sens['seed']}")
+    print("=" * 60)
+    print(f"Prezzo Medio:     ${res_sens['price_mean']:.2f}")
+    print(f"Prezzo Mediano:   ${res_sens['price_median']:.2f}")
+    print(f"Intervallo P5-95: [${res_sens['price_p5']:.2f} - ${res_sens['price_p95']:.2f}]")
+  
     from src.plots import show_pipeline_plots
     show_pipeline_plots(plot_results)
