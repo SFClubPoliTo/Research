@@ -9,7 +9,7 @@ from src.fcff.model import fcff, build_params
 from src.rates.model import compute_enterprise_value
 from src.bridge.model import compute_equity_and_price
 
-def run_pipeline(config_path: str = "config/config.yaml", is_final_run: bool = False, override_sigma: float = None, scenario: str = None) -> dict:
+def run_pipeline(config_path: str = "config/config.yaml", is_final_run: bool = False, override_sigma: float = None, override_s_inf: float = None, scenario: str = None) -> dict:
 
   base_dir = Path(__file__).resolve().parent.parent
   with open(base_dir / config_path, "r", encoding="utf-8") as f:
@@ -34,7 +34,7 @@ def run_pipeline(config_path: str = "config/config.yaml", is_final_run: bool = F
   selected_scenario = scenario_info["scenario"]
   
   fcff_cfg = dict(cfg["fcff_parameters"])          #check for scenario variable 
-  fcff_cfg["s_inf"] = float(cfg["fcff_parameters"]["s_inf"][scenario])
+  fcff_cfg["s_inf"] = float(cfg["fcff_parameters"]["s_inf"][scenario]) if override_s_inf is None else float(override_s_inf)
   fcff_cfg["m_growth"] = list(cfg["fcff_parameters"]["m_growth"][scenario])
   fcff_cfg["m_inf"] = float(cfg["fcff_parameters"]["m_inf"][scenario])
   
