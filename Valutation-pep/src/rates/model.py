@@ -83,16 +83,16 @@ class WaccTerminalCalculator:
         return ev0
 
 
-def compute_enterprise_value(revenues: np.ndarray, fcff: np.ndarray, params: dict, nopat_h1: np.ndarray = None) -> dict:
+def compute_enterprise_value(revenues: np.ndarray, fcff: np.ndarray, params: dict, nopat_h1: np.ndarray = None, w_inf: float = None, s_inf: float = None) -> dict:
 
     price_share = float(params.get("price_share", 128.34))
     beta_growth = float(params.get("beta_growth", 0.511))
     beta_maturity = float(params.get("beta_maturity", 0.55))
     tax = float(params.get("tax_marginal", 0.21))
     g_inf = float(params.get("g_terminal", 0.025))
-    roic_inf = float(params["roic_terminal"])
+    roic_inf = w_inf + s_inf
     m_inf = float(params.get("margin_terminal", 0.16))
-
+    
     calc_growth = WaccTerminalCalculator(
         price_share=price_share, beta=beta_growth, tax=tax,
         rf=float(params.get("rf", 0.0522)), erp=float(params.get("erp", 0.042)),
