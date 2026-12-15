@@ -1,0 +1,24 @@
+﻿macro,value,latex_text,description
+gpRrFiveBase,0.15255032247469322,0.153,rr_5 base
+gpRrTenBase,0.2938270721999283,0.294,rr_10 base
+gpRrInfBase,0.29838438670719397,0.298,rr_inf base
+gpRrFiveMin,0.1418737748211071,14\%,lowest rr_5 across scenarios
+gpRrFiveMax,0.17394536363141183,17\%,highest rr_5 across scenarios
+gpRrInfMin,0.26656844224525683,27\%,lowest rr_inf
+gpRrInfMax,0.3634537393799958,36\%,highest rr_inf
+gpStressFcffMin,2.072800669823553,2.07,"stress min FCFF, all scenarios"
+gpStressRrLow,0.08531302304353754,0.085,"stress rr5 p0.1, lowest"
+gpStressRrHigh,0.2652598825196173,0.265,"stress rr5 p99.9, highest"
+gpPriceSpreadBase,138.94862191988065,138.9,"value per share base, spread 5%"
+gpPriceBear,84.5070485827326,84.5,value per share bear
+gpTvHBear,180.26169724701978,180.3,TV_H undiscounted bear (G3 Table 2.2)
+gpTvWeightBear,0.6239092336762548,62.4\%,PV(TV)/EV bear (G3 text)
+gpEvBear,157.45741836401274,157.5,EV bear
+gpPriceBase,123.9947831293258,124.0,value per share base
+gpTvHBase,252.21272027826927,252.2,TV_H undiscounted base (G3 Table 2.2)
+gpTvWeightBase,0.6502013797280146,65.0\%,PV(TV)/EV base (G3 text)
+gpEvBase,211.39766375465905,211.4,EV base
+gpPriceGrowth,157.3911201398152,157.4,value per share growth
+gpTvHGrowth,313.58123338886014,313.6,TV_H undiscounted growth (G3 Table 2.2)
+gpTvWeightGrowth,0.6649196937932106,66.5\%,PV(TV)/EV growth (G3 text)
+gpEvGrowth,257.0170601109876,257.0,EV growth

@@ -1,0 +1,90 @@
+% Frammento LaTeX G2 - registro delle ipotesi e limiti del modulo FCFF (D19, v1.0).
+% Pacchetti nel preambolo: booktabs, longtable.
+% STATO: DEFINITIVO, 12/12/2026. Tutte le righe chiuse, parametri "real".
+% Documento interno del G2: nel paper vanno solo le sezioni 2.5 e 2.6.
+% Fonti: D11 v3, D12 v4, D14 v6, README del D19.
+
+\section{Registro delle ipotesi e limiti del G2}\label{sec:g2_registro}
+
+\subsection{Registro delle ipotesi}\label{subsec:g2_ipotesi}
+
+Ogni ipotesi del modulo FCFF, con la fonte e lo stato. Le pagine sono le
+pagine stampate del 10-K FY2025.
+
+{\small
+\begin{longtable}{p{0.6cm}p{3.2cm}p{6.2cm}p{3.0cm}p{1.3cm}}
+\caption{Registro delle ipotesi del G2.}\label{tab:g2_registro}\\
+\toprule
+\textbf{N.} & \textbf{Ipotesi} & \textbf{Scelta} & \textbf{Fonte / con chi} & \textbf{Stato} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{N.} & \textbf{Ipotesi} & \textbf{Scelta} & \textbf{Fonte / con chi} & \textbf{Stato} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+G2-01 & Orizzonte & 5 anni di crescita (FY2026--30) e 5 di transizione (FY2031--35); regime dal FY2036 nel terminal value del G3 & Decisione del 26/10, G3 & Chiusa \\
+G2-02 & Convergenza & $x_t = x_{t-1} + k(x_\infty - x_{t-1})$, $k=0{,}5$, per crescita, margine, aliquota e tasso di reinvestimento & Guida del corso p.~28; stessa regola di G1 e G3 & Chiusa \\
+G2-03 & Data di valutazione & 8/10/2026 (H01): conta il 112/364 del FCFF 2026, primo sconto 79/364 anni & Con il G3, 12/11 & Chiusa \\
+G2-04 & Margine dell'anno base & \emph{Core operating profit} $- q\times$ricavi, $q = 0{,}497\%$ (media 2016--25 delle ristrutturazioni dentro l'utile operativo): 15,38\% & D11 v3, D12 v4 §1; p.~47; stessa $q$ del G5 & Chiusa \\
+G2-05 & Oneri di acquisizione e cessione & Esclusi dal margine (0,453 nel 2025), perché la crescita del G1 è solo organica & D12 v4 §1.2 & Chiusa \\
+G2-06 & Margini di scenario & Anni 1--5 lineari da 15,38\% al 2030 (13,95 / 15,35 / 15,95\%); regime 13,8 / 15,3 / 16,0\% & D10 V3 del G1 & Chiusa \\
+G2-07 & Aliquota & 19\% negli anni 1--5 (effettiva FY2025, p.~58), converge al 21\% (H10) & Con il G3 (WACC al 21\%) & Chiusa \\
+G2-08 & D\&A & 3,5\% dei ricavi (media 2016--25), senza l'ammortamento ROU (0,727 nel 2025) & D11 v3 & Chiusa \\
+G2-09 & Capex & 5,5\% dei ricavi (media 2016--25), lordi delle vendite di immobilizzazioni & D11 v3 & Chiusa \\
+G2-10 & Capitale circolante & $n = \Delta\mathrm{NWC}/\Delta R = -3{,}1\%$ (2016$\to$2025: $-3{,}145\%$) & D12 v4 §3; verifica di Antonio del 12/12; 10-K pp.~80, 87, 107 & Chiusa \\
+G2-11 & Reinvestimento in transizione & $rr_t$ dal $rr_5$ di ogni percorso a $g/\mathrm{ROIC}$ (opzione B del D02) & D02 v3 & Chiusa \\
+G2-12 & ROIC di regime & WACC di regime (6,88\%) + spread 0 / 1,5 / 2,5 punti; mai inferiore al WACC & D14 v6; D21 del G1; D13 v2 del G3 & Chiusa \\
+G2-13 & Crescita di regime & $g_\infty = 2{,}5\%$ & G1, confermata dal G3 il 7/11 & Chiusa \\
+G2-14 & Spread 5 punti & Solo sensibilità (ROIC 11,88\%), non un quarto scenario & Proposta del G5 & Chiusa \\
+G2-15 & Leasing & Nei flussi: costo nell'EBIT, passività fuori dal ponte, attività ROU fuori dal capitale investito & D03 con il G3 & Chiusa \\
+G2-16 & Pensioni & Nell'EBIT solo il costo del servizio: le altre componenti sono sotto l'utile operativo (\emph{other pension and retiree medical benefits income}), quindi nessuna rettifica. Nel ponte i deficit USA e assistenza medica al netto delle imposte, $(0{,}233 + 0{,}468)(1 - 0{,}21) = 0{,}554$ al 27/12/2025; il surplus internazionale (0,725) non si conta perché non è liberamente recuperabile & D03; 10-K p.~87; confermato dal G3 il 02/12 & Chiusa \\
+G2-17 & Tropicana (TBG, 39\%) & Valore zero nel ponte; svalutazioni 2023--24 tolte dai margini storici; crediti fuori dal NWC & D03; G3 il 12/11 & Chiusa \\
+G2-18 & JV Lipton e Starbucks & Restano nei flussi: la quota di utili non è indicata a parte & 10-K pp.~64, 66 & Chiusa \\
+G2-19 & Perimetro dei rapporti & Ricavi ed EBIT riportati nel 10-K (con i succhi fino al 2021); il FY2025 coincide sui due perimetri & D11 v3 & Chiusa \\
+\end{longtable}
+}
+
+\subsection{Limiti}\label{subsec:g2_limiti}
+
+\begin{enumerate}
+  \item \textbf{Profilo temporale delle ristrutturazioni.} $q\times$ricavi
+    vale circa 0,48 miliardi nel 2026, contro circa 0,9 previsti da PepsiCo
+    (p.~48). Sul totale 2026--30 i due importi quasi coincidono (2,59 contro
+    2,55 miliardi): il costo complessivo non è sottostimato, ma è
+    distribuito in modo uniforme.
+  \item \textbf{$q$ dopo il 2030.} Il piano di produttività finisce nel
+    2030; tenere $q$ in regime presuppone che PepsiCo continui con piani
+    simili, come negli ultimi dieci anni.
+  \item \textbf{Oneri di acquisizione.} L'esclusione dipende dalla crescita
+    solo organica del G1. Lasciandoli nel margine il valore base scende di
+    circa 5 USD per azione (D12 v4, §1.2).
+  \item \textbf{Perimetro del capitale circolante.} Il rapporto $-3{,}1\%$
+    usa solo il 2016 e il 2025. Il 10-K non mostra il TCJA 2025 (0,965) in
+    una riga separata: è corrente perché scade nel 2026. Usare il livello
+    medio ($-4{,}95\%$) cambierebbe il valore di circa 0,2 USD per azione.
+  \item \textbf{Crediti.} La voce è il totale \emph{accounts and notes
+    receivable, net}, che comprende crediti non commerciali.
+  \item \textbf{Crediti TBG 2022--2024.} Non si isola dai 10-K un saldo
+    netto corrente certo; nessuna rettifica. Riguarda solo il ROIC storico.
+  \item \textbf{TCJA 2018--2019.} La parte corrente è stimata dai pagamenti
+    degli anni successivi; vale solo per la serie storica, non per il
+    parametro del codice.
+  \item \textbf{Imposte simmetriche.} Un EBIT negativo dà un credito
+    d'imposta nello stesso anno, senza riporto delle perdite. Con i
+    parametri di PepsiCo non accade su nessun percorso simulato.
+  \item \textbf{Margine indipendente dai ricavi simulati.} Il margine segue
+    lo scenario e non reagisce agli shock dei ricavi (nessuna leva
+    operativa): la simulazione muove i volumi, non la redditività.
+  \item \textbf{Tasso di reinvestimento iniziale.} $rr_5$ dipende dallo
+    shock dell'anno 5 di ogni percorso ($R_4/R_5$): un calo dei ricavi
+    nel 2030 alza il reinvestimento di tutta la transizione.
+  \item \textbf{Scalino all'anno 11.} Con $k=0{,}5$ l'anno 10 è a 1/32
+    della distanza dal regime: il terminal value parte da valori di regime
+    leggermente diversi da quelli del 2035.
+  \item \textbf{Corrispettivo potenziale per poppi.} Il debito (0,278,
+    p.~98) non è operativo, ma il 10-K non dice quanto sia nelle altre
+    passività correnti (p.~107, nota (d)): resta nel capitale circolante.
+    Toglierlo del tutto vale circa 0,1 USD per azione in meno.
+\end{enumerate}

@@ -10,6 +10,7 @@ This repository collects scripts, notebooks, curated outputs, and documentation 
 
 | Project | Folder | Authors | Material |
 | --- | --- | --- | --- |
+| Pepsi | [Pepsi](./Pepsi/) | Multiple article teams | PepsiCo discounted cash flow valuation, Monte Carlo revenue simulations, scenario analysis, and sensitivity charts. |
 | Barrick Gold | [Barrick-Gold](./Barrick-Gold/) | Multiple article teams | Gold-mining valuation, mathematical foundations, option modelling, Monte Carlo, volatility, and macro-financial code companions. |
 | Markoviz | [Markoviz](./Markoviz/) | [Antonio Guarini](https://github.com/Anthony27-x) | Markowitz portfolio optimization script, data notice, requirements, and citation text. |
 | Macro | [Macro](./Macro/) | Emanuele Ravello, Valentina Romeo | New Keynesian cost-push shock model with Dynare/MATLAB outputs and article PDF link. |

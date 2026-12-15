@@ -1,0 +1,28 @@
+{
+  "sigma": 0.05294302584051538,
+  "status": "provisional",
+  "source": "data/D04_ricavi_v2_G1.csv",
+  "source_sha256": "eaf39ef2a3bab5a5af558098c1ce87e3566775e37698ad1d209502ed5a346d69",
+  "column": "Ricavi Corretti ($B)",
+  "units": "annual decimal volatility; revenues in billions USD",
+  "start_year": 2014,
+  "end_year": 2025,
+  "revenue_observations": 12,
+  "log_return_observations": 11,
+  "ddof": 1,
+  "method": "std(log(R[t] / R[t-1]), ddof=1)",
+  "reference": "Guida Valuation PEP, B7",
+  "log_returns": [
+    -0.05864019070852298,
+    -0.015336128359344272,
+    0.02311517091276514,
+    0.01859513747188263,
+    0.03974390917570619,
+    0.04883395186442875,
+    0.1267213124466513,
+    0.10731090991466251,
+    0.07176025845724995,
+    0.0041783778232958825,
+    0.02229623148203355
+  ]
+}

@@ -1,0 +1,108 @@
+meta:
+  status: provvisory
+  currency: USD
+  scale: billions
+  valuation_date: '2026-10-08'
+  horizon_years: 10
+simulation:
+  seed: 42
+  n_paths: 10000
+revenues:
+  r0: 93.925
+  sigma: 0.05294302584051538
+  sigma_status: provisional
+  historical_csv: data/D04_ricavi_v2_G1.csv
+  historical_column: Ricavi Corretti ($B)
+  g_path:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  d05:
+    source: data/d05/PEP_scenari.xlsx
+    scenario: base
+    status: provisional
+    # Crescita anni 1-5 arrotondata di G1 usata da G2 per i flussi di riferimento
+    # (data/d19/outputs/FCFF_deterministic_v1.0_G2.csv); la pipeline usa il workbook D05.
+    g_explicit_g2:
+      bear: 0.0113
+      base: 0.0345
+      growth: 0.057
+    
+fcff_parameters:            
+  status: "real"  # D19 v1.0: G2 ha confermato il NWC 2016 e 2025.
+  m_growth: 
+    bear: [0.15093407239819007, 0.1480731727442108, 0.14521227309023158, 0.14235137343625232, 0.13949047378227308]
+    base: [0.15373407239819006, 0.15367317274421083, 0.15361227309023157, 0.15355137343625233, 0.1534904737822731]
+    growth: [0.15493407239819007, 0.15607317274421081, 0.15721227309023159, 0.15835137343625233, 0.1594904737822731]                                                   # core op. margin FY2025, 14.912/93.925, p. 42; restructuring rule open
+  m_inf:
+    bear: 0.138
+    base: 0.153
+    growth: 0.16
+  tau_growth: [0.19, 0.19, 0.19, 0.19, 0.19]         
+  tau_inf: 0.21                                      
+  da: [0.035, 0.035, 0.035, 0.035, 0.035]            
+  capex: [0.055, 0.055, 0.055, 0.055, 0.055]         
+  nwc: [-0.031, -0.031, -0.031, -0.031, -0.031]      
+  g_inf: 0.025                                       
+  s_inf:
+    bear: 0.0
+    base: 0.015
+    growth: 0.025
+  s_sensitivity: 0.05                                 
+  w_inf: 0.068784544747418769                                    
+  k: 0.5
+  
+  
+rates_and_terminal:
+  price_share: 128.34
+  rf: 0.0522
+  erp: 0.042
+  rd: 0.0592
+  beta_growth: 0.511
+  beta_maturity: 0.55
+  k_transition: 0.5
+  diluted_shares: 1.366
+  debt_total_wacc: 51.881
+  g_terminal: 0.025
+  # ROIC terminale calcolato nella pipeline: w_inf + spread G2 dello scenario.
+  margin_terminal: 0.155
+  tax_terminal: 0.21
+  status: real
+  tax_marginal: 0.21
+  wacc_growth: 0.06752159394991522
+  wacc_maturity: 0.06878454474741877
+  wacc_by_year:
+  - 0.06752159394991522
+  - 0.06752159394991522
+  - 0.06752159394991522
+  - 0.06752159394991522
+  - 0.06752159394991522
+  - 0.068153069348667
+  - 0.06846880704804288
+  - 0.06862667589773083
+  - 0.0687056103225748
+  - 0.06874507753499678
+  first_year_fraction: 0.3076923076923077
+  first_discount_period: 0.21703296703296704
+bridge:
+  diluted_shares: 1.366
+  items:
+    cash_and_equivalents: 10.675
+    short_term_investments: 0.488
+    tropicana_39_pct: 0.0
+    celsius_convertible_preferred: 1.482
+    short_term_debt: -9.223
+    long_term_debt: -42.658
+    pension_and_medical_after_tax: -0.55379
+    non_controlling_interests: -0.195
+    cash_restricted_russia: 0.0
+    receivables_tbg: 0.0
+    dividends_payable: -2.0360000000000005
+  provisional_items: []
